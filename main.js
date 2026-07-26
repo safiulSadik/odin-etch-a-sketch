@@ -5,15 +5,41 @@ const color = document.querySelector("color");
 const mood = document.querySelector("mood");
 
 function userInput() {
-  numOfBox = prompt("Enter number ( <= 100)");
+  const input = prompt("Enter grid size (1-100)");
 
-  if (!parseInt(numOfBox)) {
-    alert("Invalid input!\nPlease input number between 1 to 100.");
-  } else if (numOfBox <= 0 || numOfBox > 100) {
-    alert("Invalid input\nPlease input number between 1 to 100");
-  } else {
-    return numOfBox;
+  // User clicked Cancel
+  if (input === null) {
+    alert("Input cancelled.");
+    return;
   }
+
+  // User entered only spaces or nothing
+  if (input.trim() === "") {
+    alert("Please enter a value.");
+    return;
+  }
+
+  const numOfBox = Number(input);
+
+  // Not a number
+  if (Number.isNaN(numOfBox)) {
+    alert("Please enter a number.");
+    return;
+  }
+
+  // Decimal number
+  if (!Number.isInteger(numOfBox)) {
+    alert("Please enter a whole number.");
+    return;
+  }
+
+  // Out of range
+  if (numOfBox < 1 || numOfBox > 100) {
+    alert("Number must be between 1 and 100.");
+    return;
+  }
+
+  return numOfBox;
 }
 
 box.addEventListener("click", () => {
@@ -29,9 +55,16 @@ box.addEventListener("click", () => {
   for (let i = 0; i < numOfBox * numOfBox; i++) {
     const box = document.createElement("div");
     box.classList.add("box");
-    box.textContent = `${i}`;
     container.append(box);
   }
+
+  const boxes = document.querySelectorAll(".box");
+
+  box.addEventListener("mouseover", () => {
+    boxes.forEach((box) => {
+      box.style.backgroundColor = "black";
+    });
+  });
 });
 
 reset.addEventListener("click", () => {
