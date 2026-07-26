@@ -37,8 +37,8 @@ button:hover {
 }
 
 .container {
-  height: 60vh;
-  width: 60vh;
+  height: 70vh;
+  width: 70vh;
   border: 1px solid red;
   display: grid;
 }
@@ -51,4 +51,7 @@ button:hover {
   justify-content: center;
   background-color: #815858;
   border: 1px solid darkcyan;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
 }

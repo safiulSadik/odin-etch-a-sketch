@@ -4,12 +4,24 @@ const container = document.querySelector(".container");
 const color = document.querySelector("color");
 const mood = document.querySelector("mood");
 
+function userInput() {
+  numOfBox = prompt("Enter number ( <= 100)");
+
+  if (!parseInt(numOfBox)) {
+    alert("Invalid input!\nPlease input number between 1 to 100.");
+  } else if (numOfBox <= 0 || numOfBox > 100) {
+    alert("Invalid input\nPlease input number between 1 to 100");
+  } else {
+    return numOfBox;
+  }
+}
+
 box.addEventListener("click", () => {
   while (container.firstChild) {
     container.lastChild.remove();
   }
 
-  const numOfBox = prompt("How may box?");
+  const numOfBox = userInput();
 
   container.style.gridTemplateColumns = `repeat(${numOfBox}, 1fr)`;
   container.style.gridTemplateRows = `repeat(${numOfBox}, 1fr)`;
