@@ -1,8 +1,8 @@
-const box = document.querySelector(".box");
-const reset = document.querySelector(".reset");
+const box = document.querySelector(".btn__box");
+const reset = document.querySelector(".btn__reset");
 const container = document.querySelector(".container");
-const color = document.querySelector("color");
-const mood = document.querySelector("mood");
+const color = document.querySelector("btn__color");
+const mood = document.querySelector("btn__mood");
 
 function userInput() {
   const input = prompt("Enter grid size (1-100)");
