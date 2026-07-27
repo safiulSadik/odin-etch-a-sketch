@@ -79,6 +79,5 @@ reset.addEventListener("click", () => {
 });
 
 container.addEventListener("mouseover", (event) => {
-  console.log(event.target);
   event.target.style.backgroundColor = "black";
 });
