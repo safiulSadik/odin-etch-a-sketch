@@ -42,7 +42,6 @@ function userInput() {
   return numOfBox;
 }
 
-let boxList = [];
 function createBox(numOfBox) {
   container.style.gridTemplateColumns = `repeat(${numOfBox}, 1fr)`;
   container.style.gridTemplateRows = `repeat(${numOfBox}, 1fr)`;
@@ -51,9 +50,7 @@ function createBox(numOfBox) {
     const box = document.createElement("div");
     box.classList.add("box");
     container.append(box);
-    boxList.push(box);
   }
-  return boxList;
 }
 
 function removeBox() {
@@ -67,9 +64,7 @@ box.addEventListener("click", () => {
 
   const numOfBox = userInput();
 
-  const boxes = createBox(numOfBox);
-
-  console.log(boxes);
+  createBox(numOfBox);
 });
 
 reset.addEventListener("click", () => {
@@ -78,6 +73,14 @@ reset.addEventListener("click", () => {
   createBox(1);
 });
 
+function getRandomRGB() {
+  const R = Math.floor(Math.random() * 256);
+  const G = Math.floor(Math.random() * 256);
+  const B = Math.floor(Math.random() * 256);
+
+  return `rgb(${R}, ${G}, ${B})`;
+}
+
 container.addEventListener("mouseover", (event) => {
-  event.target.style.backgroundColor = "black";
+  event.target.style.backgroundColor = getRandomRGB();
 });
