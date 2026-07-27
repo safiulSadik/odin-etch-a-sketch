@@ -42,13 +42,8 @@ function userInput() {
   return numOfBox;
 }
 
-box.addEventListener("click", () => {
-  while (container.firstChild) {
-    container.lastChild.remove();
-  }
-
-  const numOfBox = userInput();
-
+let boxList = [];
+function createBox(numOfBox) {
   container.style.gridTemplateColumns = `repeat(${numOfBox}, 1fr)`;
   container.style.gridTemplateRows = `repeat(${numOfBox}, 1fr)`;
 
@@ -56,21 +51,34 @@ box.addEventListener("click", () => {
     const box = document.createElement("div");
     box.classList.add("box");
     container.append(box);
+    boxList.push(box);
   }
+  return boxList;
+}
 
-  const boxes = document.querySelectorAll(".box");
-
-  box.addEventListener("mouseover", () => {
-    boxes.forEach((box) => {
-      box.style.backgroundColor = "black";
-    });
-  });
-});
-
-reset.addEventListener("click", () => {
-  console.log(reset);
-  console.log(container);
+function removeBox() {
   while (container.firstChild) {
     container.lastChild.remove();
   }
+}
+
+box.addEventListener("click", () => {
+  removeBox();
+
+  const numOfBox = userInput();
+
+  const boxes = createBox(numOfBox);
+
+  console.log(boxes);
+});
+
+reset.addEventListener("click", () => {
+  removeBox();
+
+  createBox(1);
+});
+
+container.addEventListener("mouseover", (event) => {
+  console.log(event.target);
+  event.target.style.backgroundColor = "black";
 });
